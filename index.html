@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="description" content="바른사주연구소 사주 상담 신청서"><meta property="og:title" content="바른사주연구소 상담 신청"><meta property="og:description" content="명리학으로 바르게 읽는 사주. 종합사주, 신년운세, 궁합, 가족 사주"><meta property="og:image" content="https://k.kakaocdn.net/dn/bNFB9r/dJMcah795bd/DKuxejXATmyz1M9ko3c5yk/img.png"><link rel="icon" href="https://k.kakaocdn.net/dn/bNFB9r/dJMcah795bd/DKuxejXATmyz1M9ko3c5yk/img.png"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>바른사주연구소 상담 신청</title>
+<style>
+:root{--navy:#14213d;--gold:#c9a24a;--gold2:#f6eedb;--line:#e3e0d8;--txt:#1d1d1f;--sub:#6b6b70;--err:#d64545}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--txt);background:#f4f2ec}
+.hero{min-height:100vh;background:linear-gradient(160deg,#14213d 0%,#24365f 100%);color:#fff;padding:48px 24px 140px;text-align:center}
+.logo{width:72px;height:72px;border-radius:20px;object-fit:cover;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.hero h1{font-size:24px;margin:16px 0 6px}.hero p{opacity:.8;font-size:14px;line-height:1.6;margin:0}
+.hero .open{margin-top:28px;background:var(--gold);color:#14213d;border:0;border-radius:999px;padding:15px 34px;font-size:16px;font-weight:700}
+.dim{position:fixed;inset:0;background:rgba(10,15,30,.45);opacity:0;pointer-events:none;transition:opacity .25s}
+.dim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;height:88vh;background:#fff;border-radius:22px 22px 0 0;transform:translateY(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;max-width:640px;margin:0 auto}
+.sheet.on{transform:translateY(0)}
+.grab{width:42px;height:5px;border-radius:9px;background:#d9d6cf;margin:10px auto 0}
+.head{display:flex;align-items:center;justify-content:space-between;padding:14px 22px 8px}
+.head h2{margin:0;font-size:22px}
+.x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:20px;color:var(--navy)}
+.body{overflow-y:auto;padding:4px 22px 90px;-webkit-overflow-scrolling:touch}
+.note{font-size:13.5px;color:var(--sub);line-height:1.6;margin:0 0 14px}
+.req{color:var(--gold);font-weight:700}
+.row{display:flex;gap:12px}.row>.f{flex:1;min-width:0}
+.f{margin:0 0 18px}
+label.t{display:block;font-weight:700;font-size:15px;margin-bottom:8px}
+label.t small{font-weight:400;color:var(--sub);font-size:12.5px;margin-left:4px}
+input[type=text],input[type=time],textarea{width:100%;border:1px solid var(--line);border-radius:14px;padding:14px;font-size:16px;font-family:inherit;background:#fff;color:var(--txt);outline:none;-webkit-appearance:none}
+input:focus,textarea:focus{border-color:var(--navy)}
+input:disabled{background:#f3f2ef;color:#aaa}
+textarea{min-height:130px;resize:vertical;line-height:1.55}
+.help{font-size:12.5px;color:var(--sub);margin-top:6px;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:11px 18px;font-size:15px;font-weight:600;color:#444}
+.chip.on{border-color:var(--navy);background:#eef1f8;color:var(--navy)}
+.svc .chip{border-radius:14px;flex:1 1 calc(50% - 8px);text-align:left;padding:13px 14px}
+.svc .chip b{display:block;font-size:15px}.svc .chip span{display:block;font-weight:400;font-size:12px;color:var(--sub);margin-top:3px}
+.time{display:flex;gap:10px;align-items:center}.time input{flex:1}
+.ck{display:flex;align-items:center;gap:6px;font-size:15px;color:#444;white-space:nowrap}
+.ck input{width:20px;height:20px;accent-color:var(--navy)}
+.card{border:1px solid var(--line);border-radius:18px;padding:16px 14px 2px;margin:0 0 14px;background:#fcfbf8}
+.card h3{margin:0 0 12px;font-size:16px;display:flex;justify-content:space-between;align-items:center}
+.card h3 button{border:0;background:none;color:var(--err);font-size:13px}
+.add{width:100%;border:1px dashed var(--navy);background:#fff;color:var(--navy);border-radius:14px;padding:13px;font-size:15px;font-weight:600;margin-bottom:18px}
+.consent{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;background:#fff}
+.consent .top{display:flex;gap:10px;align-items:flex-start}
+.consent input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--navy)}
+.consent .lbl{font-size:14.5px;font-weight:600;line-height:1.45}
+.consent .more{border:0;background:none;color:var(--sub);font-size:12.5px;text-decoration:underline;padding:6px 0 0 32px}
+.consent .detail{display:none;font-size:12.5px;color:var(--sub);line-height:1.65;padding:8px 0 0 32px}
+.consent.open .detail{display:block}
+.err{color:var(--err);font-size:12.5px;margin-top:6px;display:none}
+.f.bad .err,.consent.bad .err{display:block}.f.bad input,.f.bad textarea{border-color:var(--err)}.consent.bad{border-color:var(--err)}
+.submit{width:100%;border:0;border-radius:999px;background:var(--navy);color:#fff;font-size:17px;font-weight:700;padding:17px;margin-top:6px}
+.submit:disabled{opacity:.6}
+.foot{text-align:center;font-size:12.5px;color:var(--sub);line-height:1.6;margin-top:12px}
+.hide{display:none}
+.done{text-align:center;padding:30px 6px}
+.done .ok{width:64px;height:64px;border-radius:50%;background:var(--gold2);color:var(--gold);font-size:34px;display:inline-flex;align-items:center;justify-content:center}
+.done h3{font-size:20px;margin:16px 0 8px}.done p{color:var(--sub);font-size:14px;line-height:1.7;margin:0 0 20px}
+.kakao{display:block;background:#fee500;color:#191919;text-decoration:none;font-weight:700;border-radius:999px;padding:16px;font-size:16px}
+.sum{text-align:left;white-space:pre-wrap;background:#f7f5ef;border:1px solid var(--line);border-radius:14px;padding:14px;font-size:13.5px;line-height:1.6;font-family:inherit;margin:0 0 16px;max-height:34vh;overflow:auto}
+.copyonly{margin-top:10px;width:100%;border:1px solid var(--line);background:#fff;border-radius:999px;padding:13px;font-size:15px;color:#444}
+.done p.small{font-size:12.5px;margin-top:16px}
+.toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);background:rgba(20,33,61,.92);color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}.toast.on{opacity:1}
+</style></head><body>
+<div class="hero"><img class="logo" src="https://k.kakaocdn.net/dn/bNFB9r/dJMcah795bd/DKuxejXATmyz1M9ko3c5yk/img.png" alt="바른사주연구소"><h1>바른사주연구소</h1><p>명리학으로 바르게 읽는 사주<br>종합사주 · 신년운세 · 궁합 · 가족 사주</p><button class="open" onclick="openSheet()">상담 신청하기</button></div>
+<div class="dim" id="dim" onclick="closeSheet()"></div>
+<div class="sheet" id="sheet" role="dialog" aria-label="상담 신청하기">
+ <div class="grab"></div>
+ <div class="head"><h2>상담 신청하기</h2><button class="x" onclick="closeSheet()" aria-label="닫기">✕</button></div>
+ <div class="body" id="body">
+ <form id="fm" novalidate><input type="text" id="website" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;height:0" aria-hidden="true">
+  <p class="note"><span class="req">*</span> 표시는 필수예요. 작성 시간은 2~3분 정도예요.</p>
+  <div class="row"><div class="f" data-k="name"><label class="t">이름 <span class="req">*</span></label><input type="text" name="name" autocomplete="name"><div class="err">이름을 적어주세요.</div></div>
+  <div class="f" data-k="kakao"><label class="t">카카오톡 이름 <span class="req">*</span></label><input type="text" name="kakao"><div class="err">카톡 이름을 적어주세요.</div></div></div>
+  <div class="help" style="margin:-12px 0 16px">카카오톡 이름은 채팅방에 보이는 이름이에요. 신청서와 채팅방을 연결할 때 써요.</div>
+  <div id="me"></div>
+  <div class="f" data-k="service"><label class="t">신청하실 상담 <span class="req">*</span></label>
+   <div class="chips svc" data-name="service">
+    <button type="button" class="chip" data-v="종합사주 풀이"><b>종합사주 풀이</b><span>성향 · 대운 · 재물 · 직업 · 인연</span></button>
+    <button type="button" class="chip" data-v="2027년 신년운세"><b>2027년 신년운세</b><span>정미년 흐름 · 월별 포인트</span></button>
+    <button type="button" class="chip" data-v="궁합"><b>궁합</b><span>연인 · 배우자 · 결혼 예정</span></button>
+    <button type="button" class="chip" data-v="가족 사주 함께"><b>가족 사주 함께</b><span>가족 최대 3명까지 추가</span></button>
+   </div><div class="err">상담을 골라주세요.</div></div>
+  <div id="extra" class="hide">
+   <div id="partner"></div>
+   <div id="family"></div>
+   <button type="button" class="add hide" id="addFam" onclick="addFamily()">+ 가족 추가하기</button>
+   <div class="f" data-k="question"><label class="t" id="qLabel">사연과 질문 <small>몇 개든</small> <span class="req">*</span></label>
+    <textarea name="question" id="question"></textarea>
+    <div class="help">질문 수에 제한은 없어요. 구체적일수록, 배경 설명이 있을수록 풀이가 깊어져요.</div><div class="err">궁금한 점을 적어주세요.</div></div>
+   <div class="consent" data-k="c1"><div class="top"><input type="checkbox" id="c1"><label class="lbl" for="c1">[필수] 개인정보 수집 · 이용에 동의합니다</label></div>
+    <button type="button" class="more" onclick="this.parentNode.classList.toggle('open')">내용 보기</button>
+    <div class="detail">수집 항목: 이름, 카카오톡 이름, 성별, 생년월일, 양력/음력, 태어난 시간, 출생지, 사연과 질문<br>이용 목적: 사주 풀이 리포트 작성 및 전달, 상담 관련 연락<br>보유 기간: 리포트 전달일로부터 6개월 후 파기<br>동의를 거부할 수 있으나, 거부하시면 상담 신청이 어렵습니다.</div>
+    <div class="err">동의가 필요해요.</div></div>
+   <div class="consent hide" data-k="c2" id="c2box"><div class="top"><input type="checkbox" id="c2"><label class="lbl" for="c2">[필수] 상대방(가족)에게 알리고 정보 제공 동의를 받았음을 확인합니다</label></div>
+    <button type="button" class="more" onclick="this.parentNode.classList.toggle('open')">내용 보기</button>
+    <div class="detail">입력하신 상대방(가족) 정보는 사주 풀이에만 사용하며, 리포트 전달일로부터 6개월이 지나면 파기합니다.<br>상대방은 이 신청서에서 직접 동의할 수 없으므로, 신청자께서 상대방에게 정보 제공 사실과 이용 목적을 알리고 동의를 받아 주셔야 합니다.<br>만 14세 미만 자녀의 정보는 법정대리인(부모 등)이 신청하는 경우에만 입력해 주세요.</div>
+    <div class="err">상대방 동의 확인이 필요해요.</div></div>
+   <button type="submit" class="submit" id="sb">신청서 보내기</button>
+   <div class="foot">여기서 결제되지 않아요. 확인 후 카카오톡 채팅방으로<br>비용과 입금 계좌를 안내해 드려요. 입력한 정보는 이 상담에만 써요.</div>
+  </div>
+ </form>
+ <div class="done hide" id="done"><div class="ok">✓</div><h3>신청서가 접수되었어요</h3><p>마지막 한 단계만 남았어요.<br>아래 노란 버튼을 누르면 신청 내용이 복사돼요.<br>채팅방 입력창을 <b>길게 눌러 붙여넣기</b> 후 보내주세요.</p>
+  <pre class="sum" id="sum"></pre>
+  <a class="kakao" id="goKakao" href="https://pf.kakao.com/_xbqxcxmX/chat" target="_top" onclick="copySum()">내용 복사하고 채팅방으로 가기</a>
+  <button type="button" class="copyonly" onclick="copySum(true)">복사만 하기</button>
+  <p class="small">비용과 입금 계좌는 채팅방으로 안내드려요.<br>낮에는 대면 상담이 있어 답변은 오후 7시 이후 순차적으로 드립니다.</p></div>
+ </div>
+</div>
+<div class="toast" id="toast">복사되었어요</div>
+<script>
+function line(x,label){return label+': '+(x.name||'')+' ('+x.sex+') '+x.cal+' '+x.birth+' '+(x.time==='모름'?'시간 모름':x.time)+(x.place?' / '+x.place:'');}
+function summarize(d){var s='[상담 신청서] '+d.service+'\n카톡 이름: '+d.kakao+'\n'+line(d.me,'신청자');
+ (d.others||[]).forEach(function(o,i){s+='\n'+line(o,(d.service==='궁합'?'상대방':'가족 '+(i+1))+'('+o.rel+')');});
+ s+='\n질문: '+d.question+'\n개인정보 동의 O'+(d.consentOthers?' / 상대방 동의 확인 O':'');return s;}
+function copySum(only){var t=document.getElementById('sum').textContent,ok=false;
+ try{var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='-1000px';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);ok=document.execCommand('copy');ta.remove();}catch(e){}
+ if(!ok&&navigator.clipboard){try{navigator.clipboard.writeText(t);ok=true;}catch(e){}}
+ var to=document.getElementById('toast');to.textContent=ok?'복사되었어요. 채팅방에 붙여넣기 해주세요':'복사가 안 되면 위 내용을 길게 눌러 복사해 주세요';to.classList.add('on');setTimeout(function(){to.classList.remove('on')},2200);}
+
+var Q={"종합사주 풀이":"특히 알고 싶은 부분을 적어주세요. 번호를 매겨도 좋아요.\n1. 지금 회사에 계속 다녀도 될까요?\n2. 재물운이 좋아지는 시기가 궁금해요.","2027년 신년운세":"2027년에 궁금한 점을 적어주세요.\n1. 내년에 이사해도 괜찮을까요?\n2. 하반기에 시험이 있는데 흐름이 어떤가요?","궁합":"궁합에서 궁금한 점을 적어주세요.\n1. 결혼해도 잘 맞을까요?\n2. 자주 부딪히는 부분은 어떻게 풀면 좋을까요?","가족 사주 함께":"가족 사주에서 궁금한 점을 적어주세요.\n1. 아이 진로는 어떤 방향이 맞을까요?\n2. 부모님 건강운이 궁금해요."};
+var QL={"종합사주 풀이":"사연과 질문","2027년 신년운세":"2027년에 궁금한 점","궁합":"궁합에서 궁금한 점","가족 사주 함께":"가족 사주에서 궁금한 점"};
+function personHTML(p,title,rel,removable){
+ return '<div class="'+(title?'card':'')+'" data-p="'+p+'">'+(title?'<h3>'+title+(removable?'<button type="button" onclick="removeFamily(this)">삭제</button>':'')+'</h3>':'')+
+ (rel?'<div class="f" data-k="'+p+'rel"><label class="t">관계 <span class="req">*</span></label><div class="chips" data-name="'+p+'rel">'+rel.map(function(r){return '<button type="button" class="chip" data-v="'+r+'">'+r+'</button>'}).join('')+'</div><div class="err">관계를 골라주세요.</div></div>':'')+
+ (title?'<div class="f" data-k="'+p+'name"><label class="t">이름 <span class="req">*</span></label><input type="text" name="'+p+'name"><div class="err">이름을 적어주세요.</div></div>':'')+
+ '<div class="f" data-k="'+p+'cal"><label class="t">양력 / 음력 <span class="req">*</span></label><div class="chips" data-name="'+p+'cal"><button type="button" class="chip on" data-v="양력">양력</button><button type="button" class="chip" data-v="음력">음력</button><button type="button" class="chip" data-v="음력(윤달)">음력 윤달</button></div></div>'+
+ '<div class="f" data-k="'+p+'birth"><label class="t">생년월일 <span class="req">*</span></label><input type="text" name="'+p+'birth" inputmode="numeric" placeholder="예: 1990.05.17" maxlength="10" oninput="fmtDate(this)"><div class="err">생년월일을 1990.05.17 형식으로 적어주세요.</div></div>'+
+ '<div class="f" data-k="'+p+'time"><label class="t">태어난 시간 <span class="req">*</span></label><div class="time"><input type="time" name="'+p+'time"><label class="ck"><input type="checkbox" name="'+p+'unk" onchange="unk(this)"> 모름</label></div><div class="help">출생 기록에 적힌 대로, 태어난 곳의 현지 시간이에요.</div><div class="err">시간을 넣거나 모름에 체크해 주세요.</div></div>'+
+ '<div class="row"><div class="f" data-k="'+p+'sex"><label class="t">성별 <span class="req">*</span></label><div class="chips" data-name="'+p+'sex"><button type="button" class="chip" data-v="여">여</button><button type="button" class="chip" data-v="남">남</button></div><div class="err">성별을 골라주세요.</div></div>'+
+ '<div class="f"><label class="t">출생지</label><input type="text" name="'+p+'place" placeholder="서울"></div></div></div>';
+}
+document.getElementById('me').innerHTML=personHTML('me_','',null,false);
+var famCount=0;
+function bindChips(root){root.querySelectorAll('.chips').forEach(function(g){if(g._b)return;g._b=1;g.addEventListener('click',function(e){var c=e.target.closest('.chip');if(!c)return;g.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});c.classList.add('on');var f=g.closest('.f');if(f)f.classList.remove('bad');if(g.dataset.name==='service')onService(c.dataset.v);});});}
+bindChips(document);
+function val(n){var g=document.querySelector('.chips[data-name="'+n+'"] .chip.on');return g?g.dataset.v:'';}
+function onService(v){document.getElementById('extra').classList.remove('hide');var q=document.getElementById('question');q.placeholder=Q[v];document.getElementById('qLabel').innerHTML=QL[v]+' <small>몇 개든</small> <span class="req">*</span>';
+ var pa=document.getElementById('partner'),fa=document.getElementById('family'),ad=document.getElementById('addFam'),c2=document.getElementById('c2box');
+ pa.innerHTML='';
+ if(v==='궁합'){pa.innerHTML=personHTML('p_','상대방 정보',['연인','배우자','결혼 예정','알아가는 사이'],false);bindChips(pa);}
+ if(v==='가족 사주 함께'){fa.classList.remove('hide');if(!famCount)addFamily();ad.classList.toggle('hide',famCount>=3);}else{fa.classList.add('hide');ad.classList.add('hide');}
+ c2.classList.toggle('hide',!(v==='궁합'||v==='가족 사주 함께'));}
+function addFamily(){if(famCount>=3)return;famCount++;var fa=document.getElementById('family');var d=document.createElement('div');fa.appendChild(d);d.outerHTML=personHTML('f'+Date.now()+'_','가족 '+famCount,['배우자','자녀','부모','형제자매','기타'],famCount>1);bindChips(fa);renum();}
+function removeFamily(b){b.closest('.card').remove();famCount--;renum();}
+function renum(){var cs=document.querySelectorAll('#family .card');cs.forEach(function(c,i){c.querySelector('h3').firstChild.nodeValue='가족 '+(i+1);});document.getElementById('addFam').classList.toggle('hide',famCount>=3);}
+function fmtDate(el){var d=el.value.replace(/\D/g,'').slice(0,8);var o=d.slice(0,4);if(d.length>4)o+='.'+d.slice(4,6);if(d.length>6)o+='.'+d.slice(6,8);el.value=o;}
+function unk(cb){var t=cb.closest('.time').querySelector('input[type=time]');t.disabled=cb.checked;if(cb.checked)t.value='';cb.closest('.f').classList.remove('bad');}
+function openSheet(){document.getElementById('dim').classList.add('on');document.getElementById('sheet').classList.add('on');}
+function closeSheet(){document.getElementById('dim').classList.remove('on');document.getElementById('sheet').classList.remove('on');}
+function inp(n){var e=document.querySelector('[name="'+n+'"]');return e?e.value.trim():'';}
+function bad(k){var e=document.querySelector('[data-k="'+k+'"]');if(e)e.classList.add('bad');return e;}
+function person(p){var unkE=document.querySelector('[name="'+p+'unk"]');return{name:p==='me_'?inp('name'):inp(p+'name'),rel:val(p+'rel'),cal:val(p+'cal'),birth:inp(p+'birth'),time:unkE&&unkE.checked?'모름':inp(p+'time'),sex:val(p+'sex'),place:inp(p+'place')};}
+function checkPerson(p,isMe){var ok=true,x=person(p);if(!isMe&&!x.name){bad(p+'name');ok=false;}if(!isMe&&document.querySelector('[data-k="'+p+'rel"]')&&!x.rel){bad(p+'rel');ok=false;}
+ if(!/^(19|20)\d{2}\.(0[1-9]|1[0-2])\.(0[1-9]|[12]\d|3[01])$/.test(x.birth)){bad(p+'birth');ok=false;}if(!x.time){bad(p+'time');ok=false;}if(!x.sex){bad(p+'sex');ok=false;}return ok;}
+document.getElementById('fm').addEventListener('input',function(e){var f=e.target.closest('.f,.consent');if(f)f.classList.remove('bad');});
+document.getElementById('fm').addEventListener('change',function(e){var f=e.target.closest('.consent');if(f)f.classList.remove('bad');});
+document.getElementById('fm').addEventListener('submit',function(e){e.preventDefault();
+ document.querySelectorAll('.bad').forEach(function(x){x.classList.remove('bad')});
+ var ok=true,svc=val('service');if(!inp('name')){bad('name');ok=false;}if(!inp('kakao')){bad('kakao');ok=false;}
+ if(!checkPerson('me_',true))ok=false;if(!svc){bad('service');ok=false;}
+ var others=[];
+ if(svc==='궁합'){if(!checkPerson('p_',false))ok=false;others.push(person('p_'));}
+ if(svc==='가족 사주 함께'){document.querySelectorAll('#family .card').forEach(function(c){var p=c.dataset.p;if(!checkPerson(p,false))ok=false;others.push(person(p));});}
+ if(svc&&!inp('question')){bad('question');ok=false;}
+ if(!document.getElementById('c1').checked){bad('c1');ok=false;}
+ var needC2=svc==='궁합'||svc==='가족 사주 함께';if(needC2&&!document.getElementById('c2').checked){bad('c2');ok=false;}
+ if(!ok){var b=document.querySelector('.bad');if(b)b.scrollIntoView({behavior:'smooth',block:'center'});return;}
+ var data={kakao:inp('kakao'),me:person('me_'),service:svc,others:others,question:inp('question'),consentMe:true,consentOthers:needC2};
+ var sb=document.getElementById('sb');sb.disabled=true;sb.textContent='보내는 중...';
+ document.getElementById('sum').textContent=summarize(data);data.summary=summarize(data);
+ var fin=function(){document.getElementById('fm').classList.add('hide');document.getElementById('done').classList.remove('hide');document.getElementById('body').scrollTop=0;};
+ var fail=function(err){sb.disabled=false;sb.textContent='신청서 보내기';alert('전송 중 문제가 생겼어요. 잠시 후 다시 시도하거나 카카오톡 채팅방으로 문의해 주세요.');};
+ data.website=(document.getElementById('website')||{}).value||'';fetch('https://script.google.com/macros/s/AKfycbxr_J1LA-k9KB7d5E-NRtUUNgWM3asiCHUVk9JIxoQeNNCsDKmPaKUq1B7ubzHaTP-1/exec',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)}).then(function(r){return r.json();}).then(function(j){if(j&&j.ok)fin();else fail(j);}).catch(fail);
+});
+setTimeout(openSheet,250);
+</script></body></html>
