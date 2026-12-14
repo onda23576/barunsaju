@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="description" content="바른사주연구소 사주 상담 신청서"><meta property="og:title" content="바른사주연구소 상담 신청"><meta property="og:description" content="명리학으로 바르게 읽는 사주. 종합사주, 신년운세, 궁합, 가족 사주"><meta property="og:image" content="https://k.kakaocdn.net/dn/bNFB9r/dJMcah795bd/DKuxejXATmyz1M9ko3c5yk/img.png"><link rel="icon" href="https://k.kakaocdn.net/dn/bNFB9r/dJMcah795bd/DKuxejXATmyz1M9ko3c5yk/img.png"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>바른사주연구소 상담 신청</title>
+<html lang="ko"><head><meta charset="utf-8"><meta name="description" content="바른사주연구소 사주 상담 신청서"><meta property="og:title" content="바른사주연구소 맞춤상담 신청"><meta property="og:description" content="명리학으로 바르게 읽는 사주. 종합사주, 신년운세, 궁합, 가족 사주"><meta property="og:image" content="https://k.kakaocdn.net/dn/bNFB9r/dJMcah795bd/DKuxejXATmyz1M9ko3c5yk/img.png"><link rel="icon" href="https://k.kakaocdn.net/dn/bNFB9r/dJMcah795bd/DKuxejXATmyz1M9ko3c5yk/img.png"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>바른사주연구소 맞춤상담 신청</title>
 <style>
 :root{--navy:#14213d;--gold:#c9a24a;--gold2:#f6eedb;--line:#e3e0d8;--txt:#1d1d1f;--sub:#6b6b70;--err:#d64545}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -63,13 +63,14 @@ textarea{min-height:130px;resize:vertical;line-height:1.55}
 .done p.small{font-size:12.5px;margin-top:16px}
 .toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);background:rgba(20,33,61,.92);color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}.toast.on{opacity:1}
 </style></head><body>
-<div class="hero"><img class="logo" src="https://k.kakaocdn.net/dn/bNFB9r/dJMcah795bd/DKuxejXATmyz1M9ko3c5yk/img.png" alt="바른사주연구소"><h1>바른사주연구소</h1><p>명리학으로 바르게 읽는 사주<br>종합사주 · 신년운세 · 궁합 · 가족 사주</p><button class="open" onclick="openSheet()">상담 신청하기</button></div>
+<div class="hero"><img class="logo" src="https://k.kakaocdn.net/dn/bNFB9r/dJMcah795bd/DKuxejXATmyz1M9ko3c5yk/img.png" alt="바른사주연구소"><h1>바른사주연구소</h1><p>명리학으로 바르게 읽는 사주<br>고민에 맞춰 풀어드리는 유료 맞춤상담<br>종합사주 · 신년운세 · 궁합 · 가족 사주</p><button class="open" onclick="openSheet()">맞춤상담 신청하기</button></div>
 <div class="dim" id="dim" onclick="closeSheet()"></div>
-<div class="sheet" id="sheet" role="dialog" aria-label="상담 신청하기">
+<div class="sheet" id="sheet" role="dialog" aria-label="맞춤상담 신청하기">
  <div class="grab"></div>
- <div class="head"><h2>상담 신청하기</h2><button class="x" onclick="closeSheet()" aria-label="닫기">✕</button></div>
+ <div class="head"><h2>맞춤상담 신청하기</h2><button class="x" onclick="closeSheet()" aria-label="닫기">✕</button></div>
  <div class="body" id="body">
  <form id="fm" novalidate><input type="text" id="website" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;height:0" aria-hidden="true">
+  <p class="note" style="background:#f6eedb;color:#14213d;border-radius:12px;padding:10px 12px">이 신청서는 <b>유료 맞춤상담</b>용이에요.<br>타고난 사주를 가볍게 보고 싶으시면 채팅방 하단 메뉴 <b>[기본풀이]</b>에서 무료로 받아보실 수 있어요. (1인 1회)</p>
   <p class="note"><span class="req">*</span> 표시는 필수예요. 작성 시간은 2~3분 정도예요.</p>
   <div class="row"><div class="f" data-k="name"><label class="t">이름 <span class="req">*</span></label><input type="text" name="name" autocomplete="name"><div class="err">이름을 적어주세요.</div></div>
   <div class="f" data-k="kakao"><label class="t">카카오톡 이름 <span class="req">*</span></label><input type="text" name="kakao"><div class="err">카톡 이름을 적어주세요.</div></div></div>
@@ -97,6 +98,10 @@ textarea{min-height:130px;resize:vertical;line-height:1.55}
     <button type="button" class="more" onclick="this.parentNode.classList.toggle('open')">내용 보기</button>
     <div class="detail">입력하신 상대방(가족) 정보는 사주 풀이에만 사용하며, 리포트 전달일로부터 6개월이 지나면 파기합니다.<br>상대방은 이 신청서에서 직접 동의할 수 없으므로, 신청자께서 상대방에게 정보 제공 사실과 이용 목적을 알리고 동의를 받아 주셔야 합니다.<br>만 14세 미만 자녀의 정보는 법정대리인(부모 등)이 신청하는 경우에만 입력해 주세요.</div>
     <div class="err">상대방 동의 확인이 필요해요.</div></div>
+   <div class="consent" data-k="c3"><div class="top"><input type="checkbox" id="c3"><label class="lbl" for="c3">[필수] 환불 규정을 확인했고 동의합니다</label></div>
+    <button type="button" class="more" onclick="this.parentNode.classList.toggle('open')">내용 보기</button>
+    <div class="detail">맞춤상담은 신청자의 생년월일·태어난 시간과 질문을 바탕으로 한 분만을 위해 만드는 맞춤 PDF 리포트입니다.<br>1. 입금 후 풀이 시작 전: 전액 환불<br>2. 풀이 시작 후 PDF 전달 전: 결제금액의 50% 환불<br>3. PDF 전달 후: 맞춤 제작 디지털 콘텐츠 특성상 환불이 어렵습니다.<br>4. 단, 안내드린 내용과 다르거나 정보를 잘못 반영한 경우 다시 작성해 드리거나 환불해 드립니다.<br>풀이 스타일은 채팅방 하단 메뉴 [기본풀이]로 먼저 받아보실 수 있습니다.</div>
+    <div class="err">환불 규정 동의가 필요해요.</div></div>
    <button type="submit" class="submit" id="sb">신청서 보내기</button>
    <div class="foot">여기서 결제되지 않아요. 확인 후 카카오톡 채팅방으로<br>비용과 입금 계좌를 안내해 드려요. 입력한 정보는 이 상담에만 써요.</div>
   </div>
@@ -113,7 +118,7 @@ textarea{min-height:130px;resize:vertical;line-height:1.55}
 function line(x,label){return label+': '+(x.name||'')+' ('+x.sex+') '+x.cal+' '+x.birth+' '+(x.time==='모름'?'시간 모름':x.time)+(x.place?' / '+x.place:'');}
 function summarize(d){var s='[상담 신청서] '+d.service+'\n카톡 이름: '+d.kakao+'\n'+line(d.me,'신청자');
  (d.others||[]).forEach(function(o,i){s+='\n'+line(o,(d.service==='궁합'?'상대방':'가족 '+(i+1))+'('+o.rel+')');});
- s+='\n질문: '+d.question+'\n개인정보 동의 O'+(d.consentOthers?' / 상대방 동의 확인 O':'');return s;}
+ s+='\n질문: '+d.question+'\n개인정보 동의 O'+(d.consentOthers?' / 상대방 동의 확인 O':'')+' / 환불규정 동의 O';return s;}
 function copySum(only){var t=document.getElementById('sum').textContent,ok=false;
  try{var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='-1000px';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);ok=document.execCommand('copy');ta.remove();}catch(e){}
  if(!ok&&navigator.clipboard){try{navigator.clipboard.writeText(t);ok=true;}catch(e){}}
@@ -165,9 +170,10 @@ document.getElementById('fm').addEventListener('submit',function(e){e.preventDef
  if(svc==='가족 사주 함께'){document.querySelectorAll('#family .card').forEach(function(c){var p=c.dataset.p;if(!checkPerson(p,false))ok=false;others.push(person(p));});}
  if(svc&&!inp('question')){bad('question');ok=false;}
  if(!document.getElementById('c1').checked){bad('c1');ok=false;}
+ if(!document.getElementById('c3').checked){bad('c3');ok=false;}
  var needC2=svc==='궁합'||svc==='가족 사주 함께';if(needC2&&!document.getElementById('c2').checked){bad('c2');ok=false;}
  if(!ok){var b=document.querySelector('.bad');if(b)b.scrollIntoView({behavior:'smooth',block:'center'});return;}
- var data={kakao:inp('kakao'),me:person('me_'),service:svc,others:others,question:inp('question'),consentMe:true,consentOthers:needC2};
+ var data={kakao:inp('kakao'),me:person('me_'),service:svc,others:others,question:inp('question'),consentMe:true,consentOthers:needC2,consentRefund:true};
  var sb=document.getElementById('sb');sb.disabled=true;sb.textContent='보내는 중...';
  document.getElementById('sum').textContent=summarize(data);data.summary=summarize(data);
  var fin=function(){document.getElementById('fm').classList.add('hide');document.getElementById('done').classList.remove('hide');document.getElementById('body').scrollTop=0;};
