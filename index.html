@@ -102,14 +102,14 @@ textarea{min-height:130px;resize:vertical;line-height:1.55}
     <button type="button" class="more" onclick="this.parentNode.classList.toggle('open')">내용 보기</button>
     <div class="detail">맞춤상담은 신청자의 생년월일·태어난 시간과 질문을 바탕으로 한 분만을 위해 만드는 맞춤 PDF 리포트입니다.<br>1. 입금 후 풀이 시작 전: 전액 환불<br>2. 풀이 시작 후 PDF 전달 전: 결제금액의 50% 환불<br>3. PDF 전달 후: 맞춤 제작 디지털 콘텐츠 특성상 환불이 어렵습니다.<br>4. 단, 안내드린 내용과 다르거나 정보를 잘못 반영한 경우 다시 작성해 드리거나 환불해 드립니다.<br>풀이 스타일은 채팅방 하단 메뉴 [기본풀이]로 먼저 받아보실 수 있습니다.</div>
     <div class="err">환불 규정 동의가 필요해요.</div></div>
-   <button type="submit" class="submit" id="sb">신청서 보내기</button>
+   <button type="submit" class="submit" id="sb">다음: 신청 내용 확인</button>
    <div class="foot">여기서 결제되지 않아요. 확인 후 카카오톡 채팅방으로<br>비용과 입금 계좌를 안내해 드려요. 입력한 정보는 이 상담에만 써요.</div>
   </div>
  </form>
- <div class="done hide" id="done"><div class="ok">✓</div><h3>신청서가 접수되었어요</h3><div id="noBox" style="display:none;background:#f6eedb;color:#14213d;font-weight:700;border-radius:10px;padding:6px 14px;margin:0 0 12px;font-size:15px"></div><p>마지막 한 단계만 남았어요.<br>아래 노란 버튼을 누르면 신청 내용이 복사돼요.<br>채팅방 입력창을 <b>길게 눌러 붙여넣기</b> 후 보내주세요.</p>
+ <div class="done hide" id="done"><div class="ok">!</div><h3>아직 접수 전이에요</h3><div id="noBox" style="display:none;background:#f6eedb;color:#14213d;font-weight:700;border-radius:10px;padding:6px 14px;margin:0 0 12px;font-size:15px"></div><p>아래 <b>노란 버튼을 눌러야 접수</b>가 완료돼요.<br>버튼을 누르면 신청 내용이 복사되고 채팅방이 열려요.<br>채팅방 입력창을 <b>길게 눌러 붙여넣기</b> 후 보내주세요.</p>
   <pre class="sum" id="sum"></pre>
-  <a class="kakao" id="goKakao" href="https://pf.kakao.com/_xbqxcxmX/chat" target="_top" onclick="copySum()">내용 복사하고 채팅방으로 가기</a>
-  <button type="button" class="copyonly" onclick="copySum(true)">복사만 하기</button>
+  <a class="kakao" id="goKakao" href="https://pf.kakao.com/_xbqxcxmX/chat" target="_top" onclick="return goSubmit(event)">내용 복사하고 채팅방으로 가기 (접수)</a>
+  <button type="button" class="copyonly" onclick="backEdit()">신청 내용 수정하기</button>
   <p class="small">비용과 입금 계좌는 채팅방으로 안내드려요.<br>낮에는 대면 상담이 있어 답변은 오후 7시 이후 순차적으로 드립니다.</p></div>
  </div>
 </div>
@@ -174,11 +174,16 @@ document.getElementById('fm').addEventListener('submit',function(e){e.preventDef
  var needC2=svc==='궁합'||svc==='가족 사주 함께';if(needC2&&!document.getElementById('c2').checked){bad('c2');ok=false;}
  if(!ok){var b=document.querySelector('.bad');if(b)b.scrollIntoView({behavior:'smooth',block:'center'});return;}
  var data={kakao:inp('kakao'),me:person('me_'),service:svc,others:others,question:inp('question'),consentMe:true,consentOthers:needC2,consentRefund:true};
- var sb=document.getElementById('sb');sb.disabled=true;sb.textContent='보내는 중...';
- document.getElementById('sum').textContent=summarize(data);data.summary=summarize(data);
- var fin=function(){document.getElementById('fm').classList.add('hide');document.getElementById('done').classList.remove('hide');document.getElementById('body').scrollTop=0;};
- var fail=function(err){sb.disabled=false;sb.textContent='신청서 보내기';alert('전송 중 문제가 생겼어요. 잠시 후 다시 시도하거나 카카오톡 채팅방으로 문의해 주세요.');};
- data.website=(document.getElementById('website')||{}).value||'';fetch('https://script.google.com/macros/s/AKfycbxr_J1LA-k9KB7d5E-NRtUUNgWM3asiCHUVk9JIxoQeNNCsDKmPaKUq1B7ubzHaTP-1/exec',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)}).then(function(r){return r.json();}).then(function(j){if(j&&j.ok){if(j.no){document.getElementById('sum').textContent=data.summary.replace('[상담 신청서]','[상담 신청서 '+j.no+']');document.getElementById('noBox').textContent='접수번호 '+j.no;document.getElementById('noBox').style.display='inline-block';}fin();}else fail(j);}).catch(fail);
+ window._data=data;data.summary=summarize(data);document.getElementById('sum').textContent=data.summary;
+ data.website=(document.getElementById('website')||{}).value||'';
+ document.getElementById('fm').classList.add('hide');document.getElementById('done').classList.remove('hide');document.getElementById('body').scrollTop=0;
 });
+var _sent=false;
+function backEdit(){if(_sent)return;document.getElementById('done').classList.add('hide');document.getElementById('fm').classList.remove('hide');}
+function goSubmit(e){copySum();var d=window._data;if(!d)return false;
+ if(!_sent){_sent=true;var body=JSON.stringify(d),url='https://script.google.com/macros/s/AKfycbxr_J1LA-k9KB7d5E-NRtUUNgWM3asiCHUVk9JIxoQeNNCsDKmPaKUq1B7ubzHaTP-1/exec';
+  try{fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:body,keepalive:true}).catch(function(){});}catch(x){}
+  document.querySelector('#done .ok').textContent='✓';var h=document.querySelector('#done h3');h.textContent='신청서가 접수되었어요';var bk=document.querySelector('#done .copyonly');bk.textContent='신청 내용 다시 복사하기';bk.onclick=function(){copySum(true)};}
+ return true;}
 setTimeout(openSheet,250);
 </script></body></html>
